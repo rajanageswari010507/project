@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embedded Systems Technical Quiz</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(0,255,255,.18),transparent 25%),
+        radial-gradient(circle at 85% 80%,rgba(120,80,255,.20),transparent 25%),
+        linear-gradient(135deg,#06101d,#0b2036,#11152e);
+    position:relative;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+}
+
+.container{
+    width:100%;
+    max-width:800px;
+    background:rgba(255,255,255,.97);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 25px 70px rgba(0,0,0,.5);
+    position:relative;
+    z-index:2;
+}
+
+/* LOGIN */
+
+#loginPage{
+    text-align:center;
+}
+
+.logo{
+    font-size:70px;
+}
+
+.login-title{
+    font-size:32px;
+    color:#172033;
+    margin:10px 0;
+}
+
+.login-subtitle{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.input-box{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    border:2px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+    outline:none;
+}
+
+.input-box:focus{
+    border-color:#00a8cc;
+}
+
+.login-btn,
+.restart{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#00a8cc,#6655d9);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover,
+.restart:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.error{
+    color:red;
+    margin-top:12px;
+    display:none;
+}
+
+/* QUIZ */
+
+#quizPage{
+    display:none;
+}
+
+.quiz-title{
+    text-align:center;
+    font-size:30px;
+    color:#172033;
+}
+
+.welcome{
+    text-align:center;
+    color:#777;
+    margin:7px 0 20px;
+}
+
+.progress{
+    text-align:center;
+    color:#008aaa;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.progress-bar{
+    height:8px;
+    width:100%;
+    background:#e5e5e5;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-fill{
+    height:100%;
+    width:10%;
+    background:linear-gradient(90deg,#00c6ff,#7b61ff);
+    transition:.4s;
+}
+
+.question{
+    font-size:21px;
+    font-weight:bold;
+    line-height:1.5;
+    margin-bottom:25px;
+    color:#202533;
+}
+
+.option{
+    display:block;
+    padding:16px;
+    margin:12px 0;
+    border:2px solid #ddd;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.25s;
+    background:white;
+}
+
+.option:hover{
+    border-color:#00a8cc;
+    background:#f0fbff;
+    transform:translateX(5px);
+}
+
+.option input{
+    margin-right:12px;
+}
+
+/* RESULT */
+
+#resultPage{
+    display:none;
+    text-align:center;
+}
+
+.emotion{
+    font-size:95px;
+    animation:bounce 1.2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.result-title{
+    font-size:31px;
+    margin:15px 0;
+}
+
+.score{
+    font-size:52px;
+    font-weight:bold;
+    color:#008aaa;
+    margin:12px;
+}
+
+.percentage{
+    font-size:30px;
+    font-weight:bold;
+}
+
+.message{
+    font-size:19px;
+    margin:18px;
+    color:#555;
+}
+
+.quote{
+    font-style:italic;
+    font-size:18px;
+    line-height:1.6;
+    color:#666;
+    margin:20px;
+}
+
+.motivation{
+    background:#f0f8ff;
+    padding:18px;
+    border-radius:15px;
+    line-height:1.7;
+    margin:20px 0;
+}
+
+/* REVIEW */
+
+.review{
+    text-align:left;
+    margin-top:30px;
+}
+
+.review h2{
+    margin-bottom:15px;
+}
+
+.review-item{
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    line-height:1.6;
+    background:#f5f5f5;
+}
+
+.correct{
+    border-left:6px solid green;
+}
+
+.wrong{
+    border-left:6px solid red;
+}
+
+.correct-text{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong-text{
+    color:red;
+    font-weight:bold;
+}
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+    top:-20px;
+    width:10px;
+    height:18px;
+    animation:fall 4s linear forwards;
+    z-index:1000;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+@media(max-width:600px){
+    .container{
+        padding:24px;
+    }
+
+    .question{
+        font-size:18px;
+    }
+
+    .emotion{
+        font-size:70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginPage">
+
+    <div class="logo">🧠</div>
+
+    <h1 class="login-title">
+        Embedded Systems Technical Quiz
+    </h1>
+
+    <p class="login-subtitle">
+        Test your Embedded C, STM32, ARM, IoT & RTOS knowledge 🚀
+    </p>
+
+    <input
+        type="text"
+        id="username"
+        class="input-box"
+        placeholder="Enter your name"
+    >
+
+    <input
+        type="email"
+        id="email"
+        class="input-box"
+        placeholder="Enter your email"
+    >
+
+    <input
+        type="password"
+        id="password"
+        class="input-box"
+        placeholder="Enter password"
+    >
+
+    <button class="login-btn" onclick="login()">
+        🚀 Login & Start Quiz
+    </button>
+
+    <p id="loginError" class="error"></p>
+
+</div>
+
+
+<!-- ================= QUIZ ================= -->
+
+<div id="quizPage">
+
+    <h1 class="quiz-title">
+        ⚡ Embedded Technical Quiz
+    </h1>
+
+    <p id="welcome" class="welcome"></p>
+
+    <div id="progress" class="progress">
+        Question 1 of 10
+    </div>
+
+    <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div id="question" class="question"></div>
+
+    <div id="options"></div>
+
+</div>
+
+
+<!-- ================= RESULT ================= -->
+
+<div id="resultPage">
+
+    <div id="emotion" class="emotion">😊</div>
+
+    <h1 id="resultTitle" class="result-title">
+        Quiz Completed!
+    </h1>
+
+    <p>Your Final Score</p>
+
+    <div id="score" class="score">0 / 10</div>
+
+    <div id="percentage" class="percentage">0%</div>
+
+    <p id="message" class="message"></p>
+
+    <div id="quote" class="quote"></div>
+
+    <div id="motivation" class="motivation"></div>
+
+    <div class="review">
+
+        <h2>📋 Answer Review</h2>
+
+        <div id="reviewList"></div>
+
+    </div>
+
+    <button class="restart" onclick="anotherQuiz()">
+        🔄 Take Another Quiz
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+                    100 QUESTIONS
+===================================================== */
+
+const questionBank = [
+
+/* 1 */
+{
+q:"Which keyword is used to prevent a variable from being optimized away by the compiler when its value may change unexpectedly?",
+o:["volatile","static","extern","register"],
+a:0
+},
+
+/* 2 */
+{
+q:"What is the main danger of using a non-volatile pointer to access a memory-mapped hardware register?",
+o:[
+"The compiler may optimize away required accesses",
+"It always causes a stack overflow",
+"It increases RAM automatically",
+"It disables interrupts permanently"
+],
+a:0
+},
+
+/* 3 */
+{
+q:"What does the 'static' keyword do to a local variable inside a C function?",
+o:[
+"It preserves its value between function calls",
+"It makes the variable constant",
+"It places it automatically in ROM",
+"It makes it globally accessible"
+],
+a:0
+},
+
+/* 4 */
+{
+q:"What is the output issue when a signed integer overflows in C?",
+o:[
+"Signed integer overflow results in undefined behavior",
+"The value always becomes zero",
+"The CPU automatically saturates it",
+"It always wraps safely"
+],
+a:0
+},
+
+/* 5 */
+{
+q:"Which memory is normally fastest for CPU access?",
+o:["CPU register","Flash","External EEPROM","SD card"],
+a:0
+},
+
+/* 6 */
+{
+q:"What is stack overflow in an embedded system?",
+o:[
+"Exceeding the memory allocated for the call stack",
+"Running out of Flash memory",
+"ADC voltage becoming too high",
+"UART baud rate becoming zero"
+],
+a:0
+},
+
+/* 7 */
+{
+q:"Why should dynamic memory allocation often be avoided in safety-critical embedded systems?",
+o:[
+"It can cause fragmentation and unpredictable allocation behavior",
+"It cannot store integers",
+"It disables GPIO",
+"It makes UART synchronous"
+],
+a:0
+},
+
+/* 8 */
+{
+q:"What is a dangling pointer?",
+o:[
+"A pointer referring to memory that is no longer valid",
+"A pointer containing zero",
+"A pointer to a constant",
+"A pointer to Flash only"
+],
+a:0
+},
+
+/* 9 */
+{
+q:"What does pointer arithmetic depend on?",
+o:[
+"The size of the pointed data type",
+"The CPU temperature",
+"The UART baud rate",
+"The ADC resolution"
+],
+a:0
+},
+
+/* 10 */
+{
+q:"What is the main purpose of a linker script in embedded development?",
+o:[
+"Define how program sections are placed into memory",
+"Configure UART baud rate",
+"Read GPIO pins",
+"Generate PWM"
+],
+a:0
+},
+
+/* 11 */
+{
+q:"What happens when an interrupt occurs while the CPU is executing normal code?",
+o:[
+"The CPU temporarily transfers execution to the interrupt handler",
+"The CPU permanently stops",
+"The Flash memory is erased",
+"The stack is deleted"
+],
+a:0
+},
+
+/* 12 */
+{
+q:"Why should an ISR generally be kept short?",
+o:[
+"To reduce interrupt latency and avoid blocking other tasks",
+"To increase Flash size",
+"To increase ADC resolution",
+"To prevent compilation"
+],
+a:0
+},
+
+/* 13 */
+{
+q:"What is interrupt latency?",
+o:[
+"The time between an interrupt request and execution of its handler",
+"The time needed to erase Flash",
+"The UART transmission speed",
+"The time to compile code"
+],
+a:0
+},
+
+/* 14 */
+{
+q:"What can happen if interrupts are disabled for too long?",
+o:[
+"Time-critical events may be missed or delayed",
+"RAM becomes Flash",
+"GPIO becomes analog",
+"The CPU frequency doubles"
+],
+a:0
+},
+
+/* 15 */
+{
+q:"What is a race condition?",
+o:[
+"When program behavior depends on the timing of concurrent accesses",
+"When a motor rotates",
+"When UART sends data",
+"When ADC reads voltage"
+],
+a:0
+},
+
+/* 16 */
+{
+q:"What is a critical section?",
+o:[
+"A section of code that must not be interrupted by conflicting operations",
+"A Flash memory section",
+"A PCB section",
+"A UART frame"
+],
+a:0
+},
+
+/* 17 */
+{
+q:"What is interrupt priority used for?",
+o:[
+"Determining which interrupt should be serviced first",
+"Determining Flash size",
+"Setting ADC voltage",
+"Selecting UART pins automatically"
+],
+a:0
+},
+
+/* 18 */
+{
+q:"What is interrupt nesting?",
+o:[
+"A higher-priority interrupt preempting a lower-priority ISR",
+"Putting interrupts inside Flash",
+"Using two UART cables",
+"Using multiple ADC channels"
+],
+a:0
+},
+
+/* 19 */
+{
+q:"What is the purpose of a watchdog timer?",
+o:[
+"Reset or recover the system if software stops responding",
+"Measure CPU temperature",
+"Generate audio",
+"Store firmware"
+],
+a:0
+},
+
+/* 20 */
+{
+q:"What is a brown-out reset?",
+o:[
+"A reset caused by supply voltage falling below a safe threshold",
+"A reset caused by UART",
+"A reset caused by overheating only",
+"A reset caused by GPIO"
+],
+a:0
+},
+
+/* 21 */
+{
+q:"In STM32, what is the purpose of the RCC peripheral?",
+o:[
+"Control clocks and reset behavior of peripherals",
+"Control the LCD",
+"Store program data",
+"Handle Ethernet packets only"
+],
+a:0
+},
+
+/* 22 */
+{
+q:"Why must a peripheral clock be enabled before accessing many STM32 peripheral registers?",
+o:[
+"The peripheral logic is clock-gated until enabled",
+"Flash cannot store the code otherwise",
+"UART requires a battery",
+"GPIO pins become physically disconnected"
+],
+a:0
+},
+
+/* 23 */
+{
+q:"What is APB in STM32 architecture?",
+o:[
+"Advanced Peripheral Bus",
+"Analog Peripheral Block",
+"Application Program Bus",
+"Advanced Processing Buffer"
+],
+a:0
+},
+
+/* 24 */
+{
+q:"What is AHB primarily associated with?",
+o:[
+"High-performance system/peripheral bus access",
+"Only analog sensors",
+"Only UART",
+"Only EEPROM"
+],
+a:0
+},
+
+/* 25 */
+{
+q:"Why does STM32 often use a separate peripheral clock domain?",
+o:[
+"To control power consumption and peripheral timing",
+"To increase LCD resolution",
+"To remove the CPU",
+"To disable RAM"
+],
+a:0
+},
+
+/* 26 */
+{
+q:"What is the purpose of GPIO MODER on many STM32 families?",
+o:[
+"Selecting the operating mode of GPIO pins",
+"Setting UART baud rate",
+"Configuring Flash",
+"Selecting ADC voltage"
+],
+a:0
+},
+
+/* 27 */
+{
+q:"What does GPIO alternate-function mode allow?",
+o:[
+"A pin to be connected internally to a peripheral function",
+"GPIO to become RAM",
+"GPIO to increase CPU frequency",
+"GPIO to erase Flash"
+],
+a:0
+},
+
+/* 28 */
+{
+q:"Why can configuring the wrong alternate function prevent UART communication?",
+o:[
+"The physical pin may not be internally connected to the UART peripheral",
+"The CPU stops executing",
+"Flash becomes read-only",
+"The baud rate becomes infinite"
+],
+a:0
+},
+
+/* 29 */
+{
+q:"What is a pull-up resistor mainly used for in a digital input?",
+o:[
+"Preventing the input from floating when no external signal drives it",
+"Increasing current consumption only",
+"Generating PWM",
+"Driving a motor"
+],
+a:0
+},
+
+/* 30 */
+{
+q:"What is a floating digital input?",
+o:[
+"An input whose voltage is not reliably defined as HIGH or LOW",
+"An input connected to ground",
+"An analog output",
+"A damaged Flash cell"
+],
+a:0
+},
+
+/* 31 */
+{
+q:"What is the purpose of a timer prescaler?",
+o:[
+"Divide the timer input clock before counting",
+"Increase RAM",
+"Change ADC reference voltage",
+"Enable UART"
+],
+a:0
+},
+
+/* 32 */
+{
+q:"If a timer clock is 72 MHz and the prescaler divides it by 72, what is the resulting timer clock?",
+o:["1 MHz","72 MHz","144 MHz","720 kHz"],
+a:0
+},
+
+/* 33 */
+{
+q:"What does PWM duty cycle represent?",
+o:[
+"The percentage of one period during which the signal is HIGH",
+"The frequency only",
+"The voltage supply only",
+"The number of GPIO pins"
+],
+a:0
+},
+
+/* 34 */
+{
+q:"If PWM frequency is fixed and duty cycle increases from 25% to 75%, what generally happens to average output power for a suitable load?",
+o:[
+"It generally increases",
+"It becomes zero",
+"It always decreases",
+"It remains exactly zero"
+],
+a:0
+},
+
+/* 35 */
+{
+q:"What is input capture used for?",
+o:[
+"Measuring the timing of external signal edges",
+"Generating Flash memory",
+"Writing UART drivers only",
+"Changing CPU architecture"
+],
+a:0
+},
+
+/* 36 */
+{
+q:"What is output compare used for?",
+o:[
+"Generating an event when a timer reaches a programmed count",
+"Reading EEPROM",
+"Measuring humidity",
+"Configuring SPI pins"
+],
+a:0
+},
+
+/* 37 */
+{
+q:"What is timer overflow?",
+o:[
+"When the timer counter exceeds its maximum value and wraps or triggers an event",
+"When Flash is full",
+"When UART receives a byte",
+"When ADC reaches zero"
+],
+a:0
+},
+
+/* 38 */
+{
+q:"What is ADC quantization?",
+o:[
+"Mapping a continuous analog value into discrete digital levels",
+"Filtering UART data",
+"Generating PWM",
+"Resetting a timer"
+],
+a:0
+},
+
+/* 39 */
+{
+q:"For an ideal N-bit ADC with reference voltage Vref, the number of digital levels is:",
+o:[
+"2^N",
+"N^2",
+"2N",
+"N/2"
+],
+a:0
+},
+
+/* 40 */
+{
+q:"What generally happens to ADC voltage resolution when the number of ADC bits increases while Vref remains fixed?",
+o:[
+"The voltage represented by each digital step becomes smaller",
+"The resolution becomes worse",
+"The ADC becomes digital-only",
+"The reference voltage automatically doubles"
+],
+a:0
+},
+
+/* 41 */
+{
+q:"What is ADC sampling rate?",
+o:[
+"The number of analog samples taken per second",
+"The ADC reference voltage",
+"The number of bits stored",
+"The number of GPIO pins"
+],
+a:0
+},
+
+/* 42 */
+{
+q:"According to the Nyquist criterion, a signal should generally be sampled at least:",
+o:[
+"Twice its highest frequency component",
+"Half its highest frequency",
+"Exactly once per second",
+"Ten times its voltage"
+],
+a:0
+},
+
+/* 43 */
+{
+q:"What is aliasing?",
+o:[
+"When insufficient sampling causes higher-frequency signals to appear as lower frequencies",
+"When Flash becomes corrupted",
+"When UART loses power",
+"When a GPIO pin becomes output"
+],
+a:0
+},
+
+/* 44 */
+{
+q:"Why is an anti-aliasing filter used before an ADC?",
+o:[
+"To reduce frequency components above the useful sampling bandwidth",
+"To increase CPU clock",
+"To generate PWM",
+"To increase Flash capacity"
+],
+a:0
+},
+
+/* 45 */
+{
+q:"What is DMA particularly useful for?",
+o:[
+"Moving data between peripherals and memory with minimal CPU intervention",
+"Changing CPU architecture",
+"Replacing all interrupts",
+"Generating source code"
+],
+a:0
+},
+
+/* 46 */
+{
+q:"What is the main benefit of circular DMA mode?",
+o:[
+"It can continuously transfer data through a reusable buffer",
+"It permanently disables the CPU",
+"It converts UART to I2C",
+"It increases Flash size"
+],
+a:0
+},
+
+/* 47 */
+{
+q:"What is UART framing error?",
+o:[
+"When the received frame does not contain the expected stop bit",
+"When the ADC saturates",
+"When Flash is full",
+"When PWM duty cycle is 50%"
+],
+a:0
+},
+
+/* 48 */
+{
+q:"Why must UART transmitter and receiver normally agree on baud rate?",
+o:[
+"To correctly determine the timing of transmitted bits",
+"To increase Flash size",
+"To select GPIO mode",
+"To enable DMA automatically"
+],
+a:0
+},
+
+/* 49 */
+{
+q:"Which UART condition can indicate that incoming data was overwritten before software processed it?",
+o:["Overrun error","Parity only","Break condition","Stop bit"],
+a:0
+},
+
+/* 50 */
+{
+q:"What is parity used for in serial communication?",
+o:[
+"Simple error detection",
+"Encryption",
+"Compression",
+"Clock generation"
+],
+a:0
+},
+
+/* 51 */
+{
+q:"In SPI, which line normally selects a slave device?",
+o:["NSS/CS","SDA","RX","INT"],
+a:0
+},
+
+/* 52 */
+{
+q:"What is the main advantage of SPI compared with I2C?",
+o:[
+"Usually higher speed and full-duplex communication",
+"Only two wires are required",
+"It needs no clock",
+"It has built-in encryption"
+],
+a:0
+},
+
+/* 53 */
+{
+q:"What is a disadvantage of SPI?",
+o:[
+"It generally requires separate chip-select lines for multiple slaves",
+"It cannot transmit digital data",
+"It has no clock",
+"It cannot communicate with sensors"
+],
+a:0
+},
+
+/* 54 */
+{
+q:"In I2C, what happens if two devices attempt to drive the bus?",
+o:[
+"The protocol uses arbitration to allow one master to continue",
+"The bus automatically becomes UART",
+"Both devices always win",
+"The CPU permanently resets"
+],
+a:0
+},
+
+/* 55 */
+{
+q:"Why are I2C SDA and SCL lines normally open-drain/open-collector?",
+o:[
+"Devices can pull the bus LOW while pull-up resistors restore HIGH",
+"To generate analog voltage",
+"To increase Flash",
+"To remove the clock"
+],
+a:0
+},
+
+/* 56 */
+{
+q:"What is an I2C ACK bit?",
+o:[
+"A receiver indication that a byte was successfully received",
+"A reset command",
+"A clock pulse",
+"An analog voltage"
+],
+a:0
+},
+
+/* 57 */
+{
+q:"What happens if an I2C slave does not acknowledge its address?",
+o:[
+"The master can detect the missing ACK and treat the transaction as unsuccessful",
+"The slave automatically changes address",
+"SPI starts automatically",
+"The CPU clock stops"
+],
+a:0
+},
+
+/* 58 */
+{
+q:"What is a bus contention problem?",
+o:[
+"When multiple devices improperly drive a shared signal in conflicting ways",
+"When memory is empty",
+"When a timer overflows",
+"When an ADC reads zero"
+],
+a:0
+},
+
+/* 59 */
+{
+q:"What is ARM Cortex-M designed primarily for?",
+o:[
+"Embedded and microcontroller applications",
+"Desktop gaming only",
+"Database servers only",
+"Graphics rendering only"
+],
+a:0
+},
+
+/* 60 */
+{
+q:"What is the NVIC in Cortex-M processors?",
+o:[
+"Nested Vectored Interrupt Controller",
+"Network Virtual Interface Controller",
+"Nonvolatile Internal Voltage Controller",
+"Numeric Vector Input Core"
+],
+a:0
+},
+
+/* 61 */
+{
+q:"What is the vector table?",
+o:[
+"A table containing addresses/information used to locate exception and interrupt handlers",
+"A table of ADC values",
+"A UART buffer",
+"A GPIO lookup table"
+],
+a:0
+},
+
+/* 62 */
+{
+q:"What is the Reset_Handler typically responsible for?",
+o:[
+"Early startup initialization before main()",
+"Only reading ADC",
+"Only transmitting UART",
+"Only controlling PWM"
+],
+a:0
+},
+
+/* 63 */
+{
+q:"What is the purpose of startup code in an ARM Cortex-M application?",
+o:[
+"Initialize low-level state such as stack, data sections and then enter main",
+"Only configure LCD",
+"Only enable Wi-Fi",
+"Only read sensors"
+],
+a:0
+},
+
+/* 64 */
+{
+q:"What is a memory-mapped register?",
+o:[
+"A hardware control/status register accessed through a memory address",
+"A file stored on a PC",
+"A Flash backup",
+"A network packet"
+],
+a:0
+},
+
+/* 65 */
+{
+q:"Why are bitwise operations commonly used in embedded C?",
+o:[
+"To efficiently manipulate individual hardware register bits",
+"To create HTML",
+"To increase RAM physically",
+"To replace all pointers"
+],
+a:0
+},
+
+/* 66 */
+{
+q:"What does `reg |= (1 << 5)` generally do?",
+o:[
+"Sets bit 5 of reg",
+"Clears bit 5",
+"Toggles every bit",
+"Sets only bit 0"
+],
+a:0
+},
+
+/* 67 */
+{
+q:"What does `reg &= ~(1 << 5)` generally do?",
+o:[
+"Clears bit 5 of reg",
+"Sets bit 5",
+"Toggles bit 5",
+"Clears the entire register"
+],
+a:0
+},
+
+/* 68 */
+{
+q:"What does `reg ^= (1 << 5)` generally do?",
+o:[
+"Toggles bit 5 of reg",
+"Sets every bit",
+"Clears every bit",
+"Reads ADC channel 5"
+],
+a:0
+},
+
+/* 69 */
+{
+q:"What is endianness?",
+o:[
+"The order in which bytes of multi-byte data are stored in memory",
+"The order of interrupts",
+"The order of GPIO pins",
+"The order of ADC channels only"
+],
+a:0
+},
+
+/* 70 */
+{
+q:"In little-endian storage, where is the least significant byte stored?",
+o:[
+"At the lowest memory address",
+"At the highest memory address",
+"Always in a register",
+"In Flash only"
+],
+a:0
+},
+
+/* 71 */
+{
+q:"What is a mutex primarily used for in an RTOS?",
+o:[
+"Protecting shared resources from simultaneous access",
+"Generating PWM",
+"Reading ADC",
+"Resetting the MCU"
+],
+a:0
+},
+
+/* 72 */
+{
+q:"What is a semaphore commonly used for?",
+o:[
+"Task synchronization or signaling",
+"Changing GPIO voltage",
+"Compiling code",
+"Storing firmware"
+],
+a:0
+},
+
+/* 73 */
+{
+q:"What is priority inversion?",
+o:[
+"A high-priority task is indirectly delayed by a lower-priority task holding a required resource",
+"When CPU frequency decreases",
+"When UART reverses bits",
+"When ADC changes resolution"
+],
+a:0
+},
+
+/* 74 */
+{
+q:"Which technique can help reduce priority inversion in an RTOS?",
+o:[
+"Priority inheritance",
+"ADC oversampling",
+"PWM filtering",
+"UART parity"
+],
+a:0
+},
+
+/* 75 */
+{
+q:"What is a context switch?",
+o:[
+"Saving one task's execution state and restoring another's",
+"Changing ADC voltage",
+"Changing GPIO direction",
+"Switching UART pins"
+],
+a:0
+},
+
+/* 76 */
+{
+q:"Why should an ISR generally avoid blocking RTOS calls?",
+o:[
+"An ISR is not a normal task and blocking can disrupt system scheduling",
+"It increases Flash size",
+"It changes ADC resolution",
+"It disables UART"
+],
+a:0
+},
+
+/* 77 */
+{
+q:"What is deterministic behavior in a real-time system?",
+o:[
+"Predictable response within required timing limits",
+"Random execution",
+"Maximum CPU frequency",
+"Unlimited memory"
+],
+a:0
+},
+
+/* 78 */
+{
+q:"What is a hard real-time deadline?",
+o:[
+"Missing the deadline is considered a system failure",
+"A preferred but optional timing target",
+"A network timeout only",
+"A UART setting"
+],
+a:0
+},
+
+/* 79 */
+{
+q:"What is a soft real-time deadline?",
+o:[
+"Missing a deadline degrades performance but may not cause total system failure",
+"Missing it always destroys hardware",
+"It only applies to Flash",
+"It means no deadline exists"
+],
+a:0
+},
+
+/* 80 */
+{
+q:"What is priority-based preemptive scheduling?",
+o:[
+"A higher-priority ready task can interrupt execution of a lower-priority task",
+"Tasks execute only in alphabetical order",
+"Tasks never switch",
+"Only interrupts can execute"
+],
+a:0
+},
+
+/* 81 */
+{
+q:"What is a deadlock?",
+o:[
+"Two or more tasks wait indefinitely for resources held by each other",
+"A timer overflow",
+"A UART frame error",
+"A GPIO fault"
+],
+a:0
+},
+
+/* 82 */
+{
+q:"Which condition is associated with deadlock?",
+o:[
+"Circular wait",
+"ADC sampling",
+"PWM duty cycle",
+"UART parity"
+],
+a:0
+},
+
+/* 83 */
+{
+q:"What is a ring buffer useful for?",
+o:[
+"Handling streaming data between producer and consumer",
+"Generating analog voltage",
+"Changing Flash size",
+"Controlling CPU temperature"
+],
+a:0
+},
+
+/* 84 */
+{
+q:"Why is a power-of-two buffer size sometimes useful for ring buffers?",
+o:[
+"Index wrapping can be implemented efficiently using a mask",
+"It increases ADC resolution",
+"It eliminates RAM usage",
+"It disables interrupts"
+],
+a:0
+},
+
+/* 85 */
+{
+q:"What is debouncing required for?",
+o:[
+"Mechanical switches that can generate multiple rapid transitions",
+"UART clocks",
+"Flash memory",
+"ADC references"
+],
+a:0
+},
+
+/* 86 */
+{
+q:"What is EMI?",
+o:[
+"Electromagnetic Interference",
+"Embedded Memory Interface",
+"Electrical Memory Input",
+"External Module Interrupt"
+],
+a:0
+},
+
+/* 87 */
+{
+q:"Which PCB design practice can help reduce EMI?",
+o:[
+"Proper grounding and controlled return paths",
+"Leaving all signals floating",
+"Removing decoupling capacitors",
+"Using longer uncontrolled traces"
+],
+a:0
+},
+
+/* 88 */
+{
+q:"What is a decoupling capacitor placed near an MCU power pin mainly used for?",
+o:[
+"Reducing local supply noise and providing transient current",
+"Storing program code",
+"Generating UART",
+"Measuring temperature"
+],
+a:0
+},
+
+/* 89 */
+{
+q:"Why should high-current motor traces be carefully separated from sensitive analog signals?",
+o:[
+"Motor switching can introduce noise that affects sensitive measurements",
+"Analog signals increase motor speed",
+"UART requires separation from all components",
+"Flash cannot operate near motors"
+],
+a:0
+},
+
+/* 90 */
+{
+q:"What is sensor hysteresis?",
+o:[
+"A difference in response depending on whether the input is increasing or decreasing",
+"A sensor communication protocol",
+"A type of memory",
+"A CPU instruction"
+],
+a:0
+},
+
+/* 91 */
+{
+q:"What is watchdog recovery strategy?",
+o:[
+"Detect system failure and reset or move the system into a safe state",
+"Increase ADC resolution",
+"Increase UART baud rate",
+"Disable all interrupts permanently"
+],
+a:0
+},
+
+/* 92 */
+{
+q:"What is fail-safe design?",
+o:[
+"Designing the system so failures move it toward a safe condition",
+"Designing for maximum CPU speed",
+"Disabling all sensors",
+"Removing protection circuits"
+],
+a:0
+},
+
+/* 93 */
+{
+q:"What is brownout protection especially important for?",
+o:[
+"Preventing unreliable MCU operation during low supply voltage",
+"Increasing Wi-Fi range",
+"Improving LCD brightness",
+"Increasing Flash capacity"
+],
+a:0
+},
+
+/* 94 */
+{
+q:"Why is hardware abstraction useful?",
+o:[
+"It allows application code to interact with hardware through reusable interfaces",
+"It removes the need for hardware",
+"It prevents compilation",
+"It converts C into HTML"
+],
+a:0
+},
+
+/* 95 */
+{
+q:"What is a device driver in an embedded system?",
+o:[
+"Software that provides an interface to control a hardware peripheral",
+"A physical motor",
+"A PCB trace",
+"A sensor"
+],
+a:0
+},
+
+/* 96 */
+{
+q:"What is unit testing in embedded software?",
+o:[
+"Testing individual software components in isolation",
+"Testing only the PCB",
+"Measuring battery voltage",
+"Testing internet speed"
+],
+a:0
+},
+
+/* 97 */
+{
+q:"What is hardware-in-the-loop testing?",
+o:[
+"Testing software while interacting with simulated or real hardware components",
+"Only testing C syntax",
+"Only testing HTML",
+"Only measuring resistance"
+],
+a:0
+},
+
+/* 98 */
+{
+q:"What is fault injection?",
+o:[
+"Intentionally introducing faults to evaluate system behavior",
+"Injecting current into every GPIO",
+"Changing ADC resolution",
+"Deleting firmware"
+],
+a:0
+},
+
+/* 99 */
+{
+q:"Which approach is generally best for debugging an intermittent embedded failure?",
+o:[
+"Collecting logs/traces and identifying timing, state and environmental conditions",
+"Randomly changing code",
+"Replacing every component immediately",
+"Ignoring timing information"
+],
+a:0
+},
+
+/* 100 */
+{
+q:"For a safety-critical embedded system, which design principle is most appropriate?",
+o:[
+"Fail-safe behavior, deterministic timing, thorough testing and controlled failure handling",
+"Maximum feature count regardless of reliability",
+"Dynamic allocation everywhere",
+"Disabling all diagnostics"
+],
+a:0
+}
+
+];
+
+
+/* =====================================================
+                  QUIZ VARIABLES
+===================================================== */
+
+let usedQuestions =
+JSON.parse(
+localStorage.getItem("embeddedUsedQuestions")
+) || [];
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let userAnswers = [];
+
+let username = "";
+
+
+/* =====================================================
+                       LOGIN
+===================================================== */
+
+function login(){
+
+    const name =
+        document.getElementById("username")
+        .value.trim();
+
+    const email =
+        document.getElementById("email")
+        .value.trim();
+
+    const password =
+        document.getElementById("password")
+        .value.trim();
+
+    const error =
+        document.getElementById("loginError");
+
+    if(
+        name === "" ||
+        email === "" ||
+        password === ""
+    ){
+        error.style.display="block";
+        error.innerText="⚠️ Please fill all fields.";
+        return;
+    }
+
+    if(!email.includes("@")){
+        error.style.display="block";
+        error.innerText="⚠️ Enter a valid email.";
+        return;
+    }
+
+    username=name;
+
+    error.style.display="none";
+
+    document.getElementById("loginPage")
+    .style.display="none";
+
+    document.getElementById("quizPage")
+    .style.display="block";
+
+    document.getElementById("welcome")
+    .innerText=
+        "Welcome, "+username+"! 👋";
+
+    startQuiz();
+}
+
+
+/* =====================================================
+                  GET NEW QUESTIONS
+===================================================== */
+
+function getNewQuestions(){
+
+    /*
+       If fewer than 10 unused questions
+       remain, start a new cycle.
+    */
+
+    if(
+        questionBank.length -
+        usedQuestions.length < 10
+    ){
+
+        usedQuestions=[];
+
+        localStorage.removeItem(
+            "embeddedUsedQuestions"
+        );
+    }
+
+    let available=[];
+
+    for(
+        let i=0;
+        i<questionBank.length;
+        i++
+    ){
+
+        if(
+            !usedQuestions.includes(i)
+        ){
+
+            available.push(i);
+        }
+    }
+
+
+    /* Fisher-Yates shuffle */
+
+    for(
+        let i=available.length-1;
+        i>0;
+        i--
+    ){
+
+        const j=
+            Math.floor(
+                Math.random()*(i+1)
+            );
+
+        [
+            available[i],
+            available[j]
+        ]=[
+            available[j],
+            available[i]
+        ];
+    }
+
+
+    const selected=
+        available.slice(0,10);
+
+
+    usedQuestions.push(...selected);
+
+
+    localStorage.setItem(
+        "embeddedUsedQuestions",
+        JSON.stringify(
+            usedQuestions
+        )
+    );
+
+
+    return selected.map(
+        index=>questionBank[index]
+    );
+}
+
+
+/* =====================================================
+                      START QUIZ
+===================================================== */
+
+function startQuiz(){
+
+    questions=
+        getNewQuestions();
+
+    currentQuestion=0;
+
+    userAnswers=
+        new Array(10).fill(null);
+
+    loadQuestion();
+}
+
+
+/* =====================================================
+                   DISPLAY QUESTION
+===================================================== */
+
+function loadQuestion(){
+
+    const q=
+        questions[currentQuestion];
+
+    document.getElementById("progress")
+    .innerText=
+        "Question "+
+        (currentQuestion+1)+
+        " of 10";
+
+    document.getElementById("progressFill")
+    .style.width=
+        ((currentQuestion+1)*10)+"%";
+
+    document.getElementById("question")
+    .innerText=q.q;
+
+    const options=
+        document.getElementById("options");
+
+    options.innerHTML="";
+
+
+    q.o.forEach(
+        function(option,index){
+
+            const label=
+                document.createElement("label");
+
+            label.className="option";
+
+            label.innerHTML=`
+
+                <input
+                    type="radio"
+                    name="answer"
+                    value="${index}"
+                    onchange="answerSelected(${index})"
+                >
+
+                ${option}
+
+            `;
+
+            options.appendChild(label);
+        }
+    );
+}
+
+
+/* =====================================================
+                    ANSWER SELECTED
+===================================================== */
+
+function answerSelected(answer){
+
+    userAnswers[currentQuestion]=answer;
+
+    setTimeout(
+        function(){
+
+            if(currentQuestion===9){
+
+                showResult();
+
+            }else{
+
+                currentQuestion++;
+
+                loadQuestion();
+            }
+
+        },
+        400
+    );
+}
+
+
+/* =====================================================
+                       RESULT
+===================================================== */
+
+function showResult(){
+
+    let score=0;
+
+    questions.forEach(
+        function(q,index){
+
+            if(
+                userAnswers[index]===q.a
+            ){
+
+                score++;
+            }
+        }
+    );
+
+    const percentage=
+        score*10;
+
+
+    document.getElementById("quizPage")
+    .style.display="none";
+
+    document.getElementById("resultPage")
+    .style.display="block";
+
+    document.getElementById("score")
+    .innerText=
+        score+" / 10";
+
+    document.getElementById("percentage")
+    .innerText=
+        percentage+"%";
+
+
+    if(percentage>=50){
+
+        document.getElementById("emotion")
+        .innerText="😊";
+
+        document.getElementById("resultTitle")
+        .innerText=
+            "🎉 Excellent Work! 🎉";
+
+        document.getElementById("message")
+        .innerText=
+            "🥳 You crossed 50%! Keep improving.";
+
+        document.getElementById("quote")
+        .innerText=
+            "✨ Success comes from consistent practice. ✨";
+
+        document.getElementById("motivation")
+        .innerText=
+            "🏆 Your Embedded Systems knowledge is growing! Keep practicing C, STM32, RTOS and hardware concepts. 🚀💪";
+
+        createConfetti();
+
+    }else{
+
+        document.getElementById("emotion")
+        .innerText="😢";
+
+        document.getElementById("resultTitle")
+        .innerText=
+            "💙 Keep Going!";
+
+        document.getElementById("message")
+        .innerText=
+            "🌱 Don't worry. This is practice, not failure.";
+
+        document.getElementById("quote")
+        .innerText=
+            "💪 Every expert was once a beginner. Learn from your mistakes and try again.";
+
+        document.getElementById("motivation")
+        .innerText=
+            "📚 Review the answers, understand the concepts and take another quiz. You can do better! 🚀❤️";
+    }
+
+    createReview();
+}
+
+
+/* =====================================================
+                       REVIEW
+===================================================== */
+
+function createReview(){
+
+    const review=
+        document.getElementById("reviewList");
+
+    review.innerHTML="";
+
+    questions.forEach(
+        function(q,index){
+
+            const div=
+                document.createElement("div");
+
+            div.className="review-item";
+
+
+            const yourAnswer=
+                q.o[userAnswers[index]];
+
+            const correctAnswer=
+                q.o[q.a];
+
+
+            if(
+                userAnswers[index]===q.a
+            ){
+
+                div.classList.add("correct");
+
+                div.innerHTML=`
+
+                    <strong>
+                        Q${index+1}.
+                        ${q.q}
+                    </strong>
+
+                    <p class="correct-text">
+                        ✓ Your Answer:
+                        ${yourAnswer}
+                    </p>
+
+                `;
+
+            }else{
+
+                div.classList.add("wrong");
+
+                div.innerHTML=`
+
+                    <strong>
+                        Q${index+1}.
+                        ${q.q}
+                    </strong>
+
+                    <p class="wrong-text">
+                        ✗ Your Answer:
+                        ${yourAnswer || "Not answered"}
+                    </p>
+
+                    <p class="correct-text">
+                        ✓ Correct Answer:
+                        ${correctAnswer}
+                    </p>
+
+                `;
+            }
+
+            review.appendChild(div);
+        }
+    );
+}
+
+
+/* =====================================================
+                   ANOTHER QUIZ
+===================================================== */
+
+function anotherQuiz(){
+
+    document
+    .querySelectorAll(".confetti")
+    .forEach(
+        item=>item.remove()
+    );
+
+    document.getElementById("resultPage")
+    .style.display="none";
+
+    document.getElementById("quizPage")
+    .style.display="block";
+
+    startQuiz();
+}
+
+
+/* =====================================================
+                       CONFETTI
+===================================================== */
+
+function createConfetti(){
+
+    for(
+        let i=0;
+        i<100;
+        i++
+    ){
+
+        const piece=
+            document.createElement("div");
+
+        piece.className="confetti";
+
+        piece.style.left=
+            Math.random()*100+"vw";
+
+        piece.style.animationDuration=
+            (2+Math.random()*4)+"s";
+
+        const colors=[
+            "#ff4757",
+            "#ffa502",
+            "#2ed573",
+            "#1e90ff",
+            "#a55eea",
+            "#ff6b81"
+        ];
+
+        piece.style.background=
+            colors[
+                Math.floor(
+                    Math.random()*colors.length
+                )
+            ];
+
+        document.body.appendChild(piece);
+    }
+}
+
+</script>
+
+</body>
+</html>
