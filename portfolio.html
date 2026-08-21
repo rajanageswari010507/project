@@ -1,0 +1,2806 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajanageswari K | Portfolio</title>
+
+<style>
+
+/* =========================================================
+   BASIC SETTINGS
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f8f8;
+    color:#1f2937;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav{
+
+    width:100%;
+
+    padding:18px 8%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0f172a,
+        #0f766e
+    );
+
+    color:white;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    font-size:27px;
+
+    font-weight:bold;
+
+}
+
+.logo span{
+
+    color:#5eead4;
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:24px;
+
+    flex-wrap:wrap;
+
+}
+
+.nav-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:#5eead4;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:620px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #134e4a,
+        #0891b2
+    );
+
+    color:white;
+
+}
+
+.hero-content{
+
+    max-width:900px;
+
+}
+
+.welcome{
+
+    display:inline-block;
+
+    padding:10px 22px;
+
+    background:
+    rgba(255,255,255,0.15);
+
+    border-radius:25px;
+
+    margin-bottom:22px;
+
+}
+
+.hero h1{
+
+    font-size:54px;
+
+    margin-bottom:15px;
+
+}
+
+.hero h1 span{
+
+    color:#5eead4;
+
+}
+
+.hero h2{
+
+    font-size:24px;
+
+    font-weight:normal;
+
+    margin-bottom:20px;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+========================================================= */
+
+section{
+
+    padding:85px 10%;
+
+}
+
+.section-title{
+
+    text-align:center;
+
+    font-size:36px;
+
+    color:#0f172a;
+
+}
+
+.section-line{
+
+    width:80px;
+
+    height:4px;
+
+    margin:15px auto 45px;
+
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0f766e,
+        #0891b2
+    );
+
+}
+
+
+/* =========================================================
+   ABOUT SECTION
+========================================================= */
+
+#about{
+
+    background:#f4f8f8;
+
+}
+
+.about-container{
+
+    max-width:1050px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:55px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.08);
+
+}
+
+
+/* PHOTO */
+
+.photo-container{
+
+    width:260px;
+
+    min-width:260px;
+
+    text-align:center;
+
+}
+
+.profile-photo{
+
+    width:240px;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    border:6px solid #0f766e;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ecfeff,
+        #ccfbf1
+    );
+
+    display:block;
+
+    margin:auto;
+
+    box-shadow:
+    0 10px 30px rgba(15,118,110,0.20);
+
+}
+
+
+/* PHOTO PLACEHOLDER */
+
+.photo-placeholder{
+
+    width:240px;
+
+    height:280px;
+
+    border-radius:25px;
+
+    border:6px solid #0f766e;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ecfeff,
+        #ccfbf1
+    );
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-direction:column;
+
+    margin:auto;
+
+    color:#0f766e;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 10px 30px rgba(15,118,110,0.15);
+
+}
+
+.photo-placeholder span{
+
+    font-size:60px;
+
+    margin-bottom:12px;
+
+}
+
+.photo-button{
+
+    display:inline-block;
+
+    margin-top:18px;
+
+    padding:11px 20px;
+
+    background:#0f766e;
+
+    color:white;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+}
+
+.photo-button:hover{
+
+    background:#0891b2;
+
+}
+
+#photoUpload{
+
+    display:none;
+
+}
+
+
+/* ABOUT TEXT */
+
+.about-text{
+
+    flex:1;
+
+}
+
+.about-text h3{
+
+    font-size:28px;
+
+    color:#0f766e;
+
+    margin-bottom:18px;
+
+}
+
+.about-text p{
+
+    line-height:1.9;
+
+    margin-bottom:15px;
+
+    color:#4b5563;
+
+    font-size:16px;
+
+}
+
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+#skills{
+
+    background:#ecfeff;
+
+}
+
+.skills-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+
+    gap:22px;
+
+}
+
+.skill-card{
+
+    background:white;
+
+    padding:30px 20px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    border-bottom:5px solid #0f766e;
+
+    box-shadow:
+    0 5px 18px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.skill-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.skill-icon{
+
+    font-size:42px;
+
+    margin-bottom:12px;
+
+}
+
+.skill-card h3{
+
+    color:#0f766e;
+
+    margin-bottom:10px;
+
+}
+
+.skill-card p{
+
+    color:#6b7280;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   TOOLS
+========================================================= */
+
+#tools{
+
+    background:#f8fafc;
+
+}
+
+.tools-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+
+    gap:25px;
+
+}
+
+.tool-card{
+
+    background:white;
+
+    padding:30px 20px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    border-bottom:5px solid #0891b2;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.tool-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.tool-icon{
+
+    font-size:42px;
+
+    margin-bottom:15px;
+
+}
+
+.tool-card h3{
+
+    color:#0f766e;
+
+    margin-bottom:10px;
+
+}
+
+.tool-card p{
+
+    color:#6b7280;
+
+    line-height:1.6;
+
+}
+
+
+/* =========================================================
+   INTERNSHIP
+========================================================= */
+
+#internship{
+
+    background:white;
+
+}
+
+.internship-container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+.internship-card{
+
+    background:white;
+
+    padding:32px;
+
+    margin-bottom:25px;
+
+    border-radius:20px;
+
+    border-left:6px solid #0f766e;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.internship-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.internship-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    margin-bottom:18px;
+
+}
+
+.internship-icon{
+
+    min-width:70px;
+
+    height:70px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:32px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f766e,
+        #0891b2
+    );
+
+}
+
+.internship-card h3{
+
+    color:#0f172a;
+
+    margin-bottom:8px;
+
+    font-size:22px;
+
+}
+
+.company-name{
+
+    color:#0f766e;
+
+    font-weight:bold;
+
+}
+
+.internship-card p{
+
+    color:#6b7280;
+
+    line-height:1.8;
+
+}
+
+.internship-tags{
+
+    margin-top:18px;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    padding:7px 13px;
+
+    margin:4px;
+
+    border-radius:20px;
+
+    background:#ecfeff;
+
+    color:#0f766e;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================================================
+   WORKSHOPS
+========================================================= */
+
+#workshops{
+
+    background:
+    linear-gradient(
+        135deg,
+        #ecfeff,
+        #f0fdfa
+    );
+
+}
+
+.workshop-container{
+
+    max-width:950px;
+
+    margin:auto;
+
+}
+
+.workshop-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:25px;
+
+    background:white;
+
+    padding:32px;
+
+    margin-bottom:25px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 8px 22px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.workshop-card:hover{
+
+    transform:translateX(8px);
+
+}
+
+.workshop-icon{
+
+    min-width:70px;
+
+    height:70px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    font-size:32px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f766e,
+        #0891b2
+    );
+
+}
+
+.workshop-card h3{
+
+    color:#0f172a;
+
+    margin-bottom:10px;
+
+    font-size:21px;
+
+}
+
+.workshop-card p{
+
+    color:#6b7280;
+
+    line-height:1.8;
+
+}
+
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+#projects{
+
+    background:#f4f8f8;
+
+}
+
+.projects-container{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(290px,1fr));
+
+    gap:25px;
+
+}
+
+.project-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+
+}
+
+.project-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.project-top{
+
+    padding:40px;
+
+    text-align:center;
+
+    font-size:55px;
+
+    color:white;
+
+}
+
+.firework{
+
+    background:
+    linear-gradient(
+        135deg,
+        #f97316,
+        #ef4444
+    );
+
+}
+
+.phish{
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f766e,
+        #14b8a6
+    );
+
+}
+
+.lora{
+
+    background:
+    linear-gradient(
+        135deg,
+        #0369a1,
+        #0891b2
+    );
+
+}
+
+.project-content{
+
+    padding:25px;
+
+}
+
+.project-content h3{
+
+    color:#0f172a;
+
+    margin-bottom:15px;
+
+}
+
+.project-content p{
+
+    color:#6b7280;
+
+    line-height:1.7;
+
+}
+
+.view-btn{
+
+    display:block;
+
+    margin-top:20px;
+
+    padding:12px;
+
+    text-align:center;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0f766e,
+        #0891b2
+    );
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+#contact{
+
+    background:#ecfeff;
+
+}
+
+.contact-container{
+
+    max-width:950px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+}
+
+.contact-info,
+.contact-form{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,0.08);
+
+}
+
+.contact-info h3{
+
+    color:#0f766e;
+
+    margin-bottom:25px;
+
+    font-size:25px;
+
+}
+
+.contact-item{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:23px;
+
+    color:#4b5563;
+
+    line-height:1.6;
+
+}
+
+.contact-item .icon{
+
+    font-size:25px;
+
+}
+
+.contact-item strong{
+
+    color:#0f172a;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:18px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+}
+
+textarea{
+
+    height:130px;
+
+    resize:none;
+
+}
+
+.contact-form button{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #0f766e,
+        #0891b2
+    );
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#formMessage{
+
+    text-align:center;
+
+    margin-top:15px;
+
+    color:#0f766e;
+
+    font-weight:bold;
+
+}
+
+
+/* =========================================================
+   PROJECT DETAIL PAGE
+========================================================= */
+
+#projectPage{
+
+    display:none;
+
+    min-height:100vh;
+
+    background:#f4f8f8;
+
+}
+
+.project-header{
+
+    color:white;
+
+    text-align:center;
+
+    padding:75px 20px;
+
+}
+
+.firework-header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #f97316,
+        #ef4444
+    );
+
+}
+
+.phish-header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f766e,
+        #14b8a6
+    );
+
+}
+
+.lora-header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #0369a1,
+        #0891b2
+    );
+
+}
+
+.project-header h1{
+
+    font-size:40px;
+
+    margin-bottom:15px;
+
+}
+
+.project-header p{
+
+    font-size:18px;
+
+}
+
+.details-container{
+
+    max-width:900px;
+
+    margin:40px auto;
+
+    padding:20px;
+
+}
+
+.detail-card{
+
+    background:white;
+
+    padding:30px;
+
+    margin-bottom:22px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.08);
+
+}
+
+.detail-card h2{
+
+    color:#0f766e;
+
+    margin-bottom:15px;
+
+}
+
+.detail-card p,
+.detail-card li{
+
+    line-height:1.8;
+
+    color:#4b5563;
+
+}
+
+.detail-card ol{
+
+    padding-left:25px;
+
+}
+
+.back-btn{
+
+    padding:14px 22px;
+
+    background:#0f766e;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px;
+
+}
+
+footer p{
+
+    margin:7px;
+
+}
+
+.footer-contact{
+
+    color:#5eead4;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:850px){
+
+    nav{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .nav-links{
+
+        justify-content:center;
+
+    }
+
+    .hero h1{
+
+        font-size:38px;
+
+    }
+
+    .hero h2{
+
+        font-size:20px;
+
+    }
+
+    .about-container{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding:30px 20px;
+
+    }
+
+    .photo-container{
+
+        width:100%;
+
+    }
+
+    .contact-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    section{
+
+        padding:60px 6%;
+
+    }
+
+    .hero{
+
+        min-height:550px;
+
+    }
+
+    .hero h1{
+
+        font-size:32px;
+
+    }
+
+    .hero p{
+
+        font-size:16px;
+
+    }
+
+    .profile-photo,
+    .photo-placeholder{
+
+        width:210px;
+
+        height:250px;
+
+    }
+
+    .workshop-card{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .internship-top{
+
+        flex-direction:column;
+
+        text-align:center;
+
+    }
+
+    .project-header h1{
+
+        font-size:28px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     MAIN PORTFOLIO
+========================================================= -->
+
+<div id="mainPage">
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<div class="logo">
+My<span>Portfolio</span>
+</div>
+
+<div class="nav-links">
+
+<a href="#about">About</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#tools">Tools</a>
+
+<a href="#internship">Internship</a>
+
+<a href="#workshops">Workshop</a>
+
+<a href="#projects">Projects</a>
+
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="welcome">
+👋 Welcome to My Portfolio
+</div>
+
+<h1>
+Hello, I'm
+<span>Rajanageswari K</span>
+</h1>
+
+<h2>
+ECE Student | Embedded Systems & IoT Enthusiast
+</h2>
+
+<p>
+
+I am passionate about technology,
+programming and building practical
+solutions using Embedded Systems,
+IoT and Web Technologies.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ABOUT
+========================================================= -->
+
+<section id="about">
+
+<h2 class="section-title">
+About Me
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="about-container">
+
+
+<!-- PROFILE PHOTO -->
+
+<div class="photo-container">
+
+<div
+id="photoBox"
+class="photo-placeholder"
+>
+
+<span>
+👩‍💻
+</span>
+
+<p>
+Profile Photo
+</p>
+
+</div>
+
+
+<img
+id="profileImage"
+class="profile-photo"
+style="display:none;"
+alt="Rajanageswari K"
+>
+
+
+<label
+for="photoUpload"
+class="photo-button"
+>
+
+📷 Add My Photo
+
+</label>
+
+
+<input
+type="file"
+id="photoUpload"
+accept="image/*"
+>
+
+</div>
+
+
+<!-- ABOUT CONTENT -->
+
+<div class="about-text">
+
+<h3>
+Electronics & Communication Engineering Student
+</h3>
+
+<p>
+
+Hello! I am
+<b>Rajanageswari K</b>,
+an Electronics and Communication Engineering
+student with a strong interest in
+Embedded Systems, IoT and technology.
+
+</p>
+
+<p>
+
+I enjoy working with microcontrollers,
+sensors and programming platforms to
+understand how hardware and software
+work together.
+
+</p>
+
+<p>
+
+My internship experience in
+<strong>STM32 Embedded Systems</strong>
+and
+<strong>IoT-based Embedded Systems</strong>
+has helped me gain practical exposure
+to embedded development.
+
+</p>
+
+<p>
+
+I also enjoy developing projects that
+connect electronics with real-world
+applications.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     SKILLS
+========================================================= -->
+
+<section id="skills">
+
+<h2 class="section-title">
+My Skills
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="skills-container">
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+💻
+</div>
+
+<h3>
+C Programming
+</h3>
+
+<p>
+Programming fundamentals,
+logic building and problem solving.
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+🔧
+</div>
+
+<h3>
+Embedded Systems
+</h3>
+
+<p>
+Microcontrollers, GPIO,
+sensors and hardware interfacing.
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+📡
+</div>
+
+<h3>
+IoT
+</h3>
+
+<p>
+Developing connected systems
+using sensors and microcontrollers.
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+🌐
+</div>
+
+<h3>
+HTML
+</h3>
+
+<p>
+Creating structured web pages
+and interfaces.
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+🎨
+</div>
+
+<h3>
+CSS
+</h3>
+
+<p>
+Designing responsive and
+attractive websites.
+</p>
+
+</div>
+
+
+<div class="skill-card">
+
+<div class="skill-icon">
+⚡
+</div>
+
+<h3>
+JavaScript
+</h3>
+
+<p>
+Adding interaction and
+dynamic behaviour to websites.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     TOOLS
+========================================================= -->
+
+<section id="tools">
+
+<h2 class="section-title">
+Tools & Software
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="tools-container">
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+📊
+</div>
+
+<h3>
+MATLAB
+</h3>
+
+<p>
+Used for mathematical computing,
+analysis and simulation.
+</p>
+
+</div>
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+🔌
+</div>
+
+<h3>
+Tinkercad
+</h3>
+
+<p>
+Used for circuit design,
+Arduino simulation and prototyping.
+</p>
+
+</div>
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+🤖
+</div>
+
+<h3>
+Arduino IDE
+</h3>
+
+<p>
+Used for writing, compiling and
+uploading microcontroller programs.
+</p>
+
+</div>
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+💻
+</div>
+
+<h3>
+VS Code
+</h3>
+
+<p>
+Used for programming and
+web development.
+</p>
+
+</div>
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+⚙️
+</div>
+
+<h3>
+Wokwi
+</h3>
+
+<p>
+Used to simulate Arduino,
+ESP32 and IoT projects.
+</p>
+
+</div>
+
+
+<div class="tool-card">
+
+<div class="tool-icon">
+🔩
+</div>
+
+<h3>
+STM32CubeIDE
+</h3>
+
+<p>
+Used for STM32 microcontroller
+programming and development.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     INTERNSHIP
+========================================================= -->
+
+<section id="internship">
+
+<h2 class="section-title">
+Internship Experience
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="internship-container">
+
+
+<!-- STM32 INTERNSHIP -->
+
+<div class="internship-card">
+
+<div class="internship-top">
+
+<div class="internship-icon">
+🎓
+</div>
+
+<div>
+
+<h3>
+Embedded Systems Using STM32
+</h3>
+
+<div class="company-name">
+Abijith Electronic Solution, Madurai
+</div>
+
+</div>
+
+</div>
+
+
+<p>
+
+Completed an internship on
+<strong>Embedded Systems using STM32</strong>.
+Gained practical understanding of
+STM32 microcontrollers, Embedded C,
+GPIO configuration, peripherals,
+timers and basic embedded
+application development.
+
+</p>
+
+
+<div class="internship-tags">
+
+<span class="tag">
+STM32
+</span>
+
+<span class="tag">
+Embedded C
+</span>
+
+<span class="tag">
+GPIO
+</span>
+
+<span class="tag">
+Timers
+</span>
+
+<span class="tag">
+Microcontrollers
+</span>
+
+</div>
+
+</div>
+
+
+<!-- IOT INTERNSHIP -->
+
+<div class="internship-card">
+
+<div class="internship-top">
+
+<div class="internship-icon">
+📡
+</div>
+
+<div>
+
+<h3>
+Embedded Systems Using IoT
+</h3>
+
+<div class="company-name">
+Abijith Electronic Solution, Madurai
+</div>
+
+</div>
+
+</div>
+
+
+<p>
+
+Completed an internship on
+<strong>Embedded Systems using IoT</strong>.
+Gained practical exposure to
+IoT concepts, ESP32, sensors,
+Arduino programming, wireless
+communication and connected
+embedded applications.
+
+</p>
+
+
+<div class="internship-tags">
+
+<span class="tag">
+IoT
+</span>
+
+<span class="tag">
+ESP32
+</span>
+
+<span class="tag">
+Arduino
+</span>
+
+<span class="tag">
+Sensors
+</span>
+
+<span class="tag">
+Wireless Communication
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     WORKSHOPS
+========================================================= -->
+
+<section id="workshops">
+
+<h2 class="section-title">
+Workshops
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="workshop-container">
+
+
+<!-- MOBILE SERVICING -->
+
+<div class="workshop-card">
+
+<div class="workshop-icon">
+📱
+</div>
+
+<div>
+
+<h3>
+Mobile Servicing Workshop
+</h3>
+
+<p>
+
+Participated in a practical workshop
+on mobile servicing and gained
+basic exposure to mobile hardware,
+components, troubleshooting,
+device disassembly and servicing
+techniques.
+
+</p>
+
+</div>
+
+</div>
+
+
+<!-- LAPTOP TROUBLESHOOTING -->
+
+<div class="workshop-card">
+
+<div class="workshop-icon">
+💻
+</div>
+
+<div>
+
+<h3>
+Laptop Troubleshooting Workshop
+</h3>
+
+<p>
+
+Participated in a practical workshop
+on laptop troubleshooting and learned
+the basics of hardware components,
+common system problems, diagnosis,
+maintenance and troubleshooting
+methods.
+
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     PROJECTS
+========================================================= -->
+
+<section id="projects">
+
+<h2 class="section-title">
+My Projects
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="projects-container">
+
+
+<!-- PROJECT 1 -->
+
+<div
+class="project-card"
+onclick="openProject('firework')"
+>
+
+<div class="project-top firework">
+🔥
+</div>
+
+<div class="project-content">
+
+<h3>
+Smart Firework Storage Safety System
+</h3>
+
+<p>
+
+An IoT-based safety system that
+monitors temperature and smoke
+conditions in storage environments.
+
+</p>
+
+<span class="view-btn">
+Click to Know More →
+</span>
+
+</div>
+
+</div>
+
+
+<!-- PROJECT 2 -->
+
+<div
+class="project-card"
+onclick="openProject('phish')"
+>
+
+<div class="project-top phish">
+🛡️
+</div>
+
+<div class="project-content">
+
+<h3>
+PhishShield
+</h3>
+
+<p>
+
+A system designed to help users
+identify suspicious links and
+encourage safer browsing.
+
+</p>
+
+<span class="view-btn">
+Click to Know More →
+</span>
+
+</div>
+
+</div>
+
+
+<!-- PROJECT 3 -->
+
+<div
+class="project-card"
+onclick="openProject('lora')"
+>
+
+<div class="project-top lora">
+📡
+</div>
+
+<div class="project-content">
+
+<h3>
+LoRa Emergency Communication System
+</h3>
+
+<p>
+
+A long-range wireless communication
+system for emergency SOS messaging
+during disaster situations.
+
+</p>
+
+<span class="view-btn">
+Click to Know More →
+</span>
+
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Contact Me
+</h2>
+
+<div class="section-line"></div>
+
+
+<div class="contact-container">
+
+
+<!-- CONTACT INFORMATION -->
+
+<div class="contact-info">
+
+<h3>
+Contact Information
+</h3>
+
+
+<div class="contact-item">
+
+<div class="icon">
+📍
+</div>
+
+<div>
+
+<strong>
+Address
+</strong>
+
+<br>
+
+4/126, West Street,
+Sivakasi
+
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="icon">
+📞
+</div>
+
+<div>
+
+<strong>
+Phone
+</strong>
+
+<br>
+
+8975678642
+
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="icon">
+🎓
+</div>
+
+<div>
+
+<strong>
+Department
+</strong>
+
+<br>
+
+Electronics and Communication Engineering
+
+</div>
+
+</div>
+
+
+<div class="contact-item">
+
+<div class="icon">
+💡
+</div>
+
+<div>
+
+<strong>
+Career Interest
+</strong>
+
+<br>
+
+Embedded Systems | IoT | Web Technologies
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- CONTACT FORM -->
+
+<div class="contact-form">
+
+<form id="contactForm">
+
+<input
+type="text"
+id="name"
+placeholder="Your Name"
+required
+>
+
+<input
+type="email"
+id="email"
+placeholder="Your Email"
+required
+>
+
+<textarea
+id="message"
+placeholder="Write your message..."
+required
+></textarea>
+
+<button type="submit">
+Send Message 🚀
+</button>
+
+</form>
+
+<p id="formMessage"></p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<p>
+<b>Rajanageswari K</b>
+</p>
+
+<p>
+ECE Student | Embedded Systems | IoT
+</p>
+
+<p class="footer-contact">
+📞 8975678642
+&nbsp; | &nbsp;
+📍 4/126, West Street, Sivakasi
+</p>
+
+<p>
+© 2026 Rajanageswari K. All Rights Reserved.
+</p>
+
+</footer>
+
+
+</div>
+
+
+<!-- =========================================================
+     PROJECT DETAIL PAGE
+========================================================= -->
+
+<div id="projectPage">
+
+
+<div
+id="projectHeader"
+class="project-header"
+>
+
+<h1 id="projectTitle"></h1>
+
+<p id="projectSubtitle"></p>
+
+</div>
+
+
+<div class="details-container">
+
+
+<div class="detail-card">
+
+<h2>
+1. What is the Problem?
+</h2>
+
+<p id="problem"></p>
+
+</div>
+
+
+<div class="detail-card">
+
+<h2>
+2. My Solution
+</h2>
+
+<p id="solution"></p>
+
+</div>
+
+
+<div class="detail-card">
+
+<h2>
+3. How Does It Work?
+</h2>
+
+<ol id="working"></ol>
+
+</div>
+
+
+<div class="detail-card">
+
+<h2>
+4. Technologies Used
+</h2>
+
+<p id="technology"></p>
+
+</div>
+
+
+<div class="detail-card">
+
+<h2>
+5. Outcome
+</h2>
+
+<p id="outcome"></p>
+
+</div>
+
+
+<button
+class="back-btn"
+onclick="backToPortfolio()"
+>
+
+← Back to Portfolio
+
+</button>
+
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   PROFILE PHOTO
+========================================================= */
+
+document
+.getElementById("photoUpload")
+.addEventListener(
+"change",
+function(event){
+
+const file =
+event.target.files[0];
+
+if(file){
+
+const reader =
+new FileReader();
+
+reader.onload =
+function(e){
+
+document
+.getElementById("profileImage")
+.src =
+e.target.result;
+
+document
+.getElementById("profileImage")
+.style.display =
+"block";
+
+document
+.getElementById("photoBox")
+.style.display =
+"none";
+
+};
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+
+/* =========================================================
+   PROJECT DATA
+========================================================= */
+
+const projects={
+
+
+firework:{
+
+title:
+"🔥 Smart Firework Storage Safety System",
+
+subtitle:
+"An IoT-based solution for improving storage safety",
+
+headerClass:
+"firework-header",
+
+
+problem:
+
+"Fireworks can become dangerous when they are stored in areas with high temperature or smoke. If these conditions are not detected early, they can create a serious safety risk.",
+
+
+solution:
+
+"I developed a smart monitoring system that continuously checks temperature and smoke levels. When unsafe conditions are detected, the system provides alerts and activates safety-related actions.",
+
+
+working:[
+
+"The DHT22 sensor measures temperature and humidity.",
+
+"The MQ2 sensor detects smoke or gas.",
+
+"The ESP32 reads the sensor values.",
+
+"The system compares the sensor values with predefined safety limits.",
+
+"If a dangerous condition is detected, the system provides an alert and activates safety-related actions."
+
+],
+
+
+technology:
+
+"ESP32, DHT22, MQ2 Sensor, OLED Display, Servo Motor, Relay Module, LEDs and IoT.",
+
+
+outcome:
+
+"The project provides continuous monitoring and early warning, helping improve safety awareness and reducing dependence on manual checking."
+
+},
+
+
+/* ========================================================= */
+
+phish:{
+
+title:
+"🛡️ PhishShield",
+
+subtitle:
+"A simple system to help users identify suspicious links",
+
+headerClass:
+"phish-header",
+
+
+problem:
+
+"Many people receive suspicious links through messages, emails and websites. Clicking a fake link may lead users to unsafe websites and put personal information at risk.",
+
+
+solution:
+
+"PhishShield checks a link for suspicious patterns and provides a simple warning or result to help users make safer decisions before opening it.",
+
+
+working:[
+
+"The user enters a website link.",
+
+"The system checks the link for suspicious patterns.",
+
+"The information is processed using predefined rules.",
+
+"The result is classified based on the checking rules.",
+
+"A warning or safety result is displayed to the user."
+
+],
+
+
+technology:
+
+"ESP32, Wi-Fi, Web Server, HTML, CSS and JavaScript.",
+
+
+outcome:
+
+"The project provides a basic phishing awareness system and encourages users to be more careful when opening unknown links."
+
+},
+
+
+/* ========================================================= */
+
+lora:{
+
+title:
+"📡 LoRa Emergency Communication System",
+
+subtitle:
+"Supporting emergency communication during disaster situations",
+
+headerClass:
+"lora-header",
+
+
+problem:
+
+"During disasters, normal mobile communication networks may fail. Victims may then find it difficult to send emergency messages or communicate their location to rescue teams.",
+
+
+solution:
+
+"This project uses LoRa technology for long-range wireless communication. A user can send an SOS message and location information to a rescue unit.",
+
+
+working:[
+
+"The user presses the SOS button.",
+
+"The system collects emergency information.",
+
+"The GPS module provides location information when available.",
+
+"The LoRa module transmits the emergency message.",
+
+"The rescue unit receives the message and alerts the rescue team."
+
+],
+
+
+technology:
+
+"Arduino UNO, LoRa SX1278, GPS NEO-6M, LCD Display, Buzzer, LEDs and Push Button.",
+
+
+outcome:
+
+"The project demonstrates how long-range wireless communication can support emergency messaging when conventional communication networks are unavailable."
+
+}
+
+};
+
+
+/* =========================================================
+   OPEN PROJECT
+========================================================= */
+
+function openProject(projectName){
+
+let project =
+projects[projectName];
+
+
+document
+.getElementById("mainPage")
+.style.display="none";
+
+
+document
+.getElementById("projectPage")
+.style.display="block";
+
+
+document
+.getElementById("projectTitle")
+.innerHTML=
+project.title;
+
+
+document
+.getElementById("projectSubtitle")
+.innerHTML=
+project.subtitle;
+
+
+document
+.getElementById("problem")
+.innerHTML=
+project.problem;
+
+
+document
+.getElementById("solution")
+.innerHTML=
+project.solution;
+
+
+document
+.getElementById("technology")
+.innerHTML=
+project.technology;
+
+
+document
+.getElementById("outcome")
+.innerHTML=
+project.outcome;
+
+
+let header =
+document.getElementById(
+"projectHeader"
+);
+
+header.className =
+"project-header "
++
+project.headerClass;
+
+
+let workingList =
+document.getElementById(
+"working"
+);
+
+workingList.innerHTML="";
+
+
+project.working
+.forEach(function(step){
+
+let li =
+document.createElement("li");
+
+li.innerHTML=step;
+
+workingList
+.appendChild(li);
+
+});
+
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   BACK TO PORTFOLIO
+========================================================= */
+
+function backToPortfolio(){
+
+document
+.getElementById("projectPage")
+.style.display="none";
+
+
+document
+.getElementById("mainPage")
+.style.display="block";
+
+
+window.scrollTo(0,0);
+
+}
+
+
+/* =========================================================
+   CONTACT FORM
+========================================================= */
+
+document
+.getElementById("contactForm")
+.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+let name =
+document
+.getElementById("name")
+.value;
+
+
+document
+.getElementById("formMessage")
+.innerHTML=
+
+"✅ Thank you, "
++
+name
++
+"! Your message has been received successfully.";
+
+
+document
+.getElementById("contactForm")
+.reset();
+
+});
+
+</script>
+
+
+</body>
+
+</html>
+```
